@@ -31,4 +31,44 @@ function calculate() {
       break;
     }
   }
+  if (index === -1) {
+    return;
+  }
+
+  let first = Number(expression.slice(0, index));
+  let second = Number(expression.slice(index + 1));
+
+  let result;
+
+  switch (operator) {
+    case "+":
+      result = first + second;
+      break;
+
+    case "-":
+      result = first - second;
+      break;
+
+    case "*":
+      result = first * second;
+      break;
+
+    case "/":
+      if (second === 0) {
+        display.value = "Cannot divide by zero";
+        return;
+      }
+
+      result = first / second;
+      break;
+
+    case "%":
+      result = first % second;
+      break;
+
+    default:
+      result = "Error";
+  }
+
+  display.value = result;
 }
